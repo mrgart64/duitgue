@@ -31,6 +31,8 @@ export interface WalletStateData {
 }
 
 interface WalletStore extends WalletStateData {
+	_hasHydrated: boolean;
+	setHasHydrated: (hydrated: boolean) => void;
 	selectWallet: (walletId: string) => void;
 	addWallet: (
 		walletId: string,
@@ -71,6 +73,8 @@ export const useWalletStore = create<WalletStore>()(
 	persist(
 		(set) => ({
 			...INITIAL_WALLET_DATA,
+			_hasHydrated: false,
+			setHasHydrated: (hydrated) => set({ _hasHydrated: hydrated }),
 
 			selectWallet: (walletId) =>
 				set((state) =>
@@ -199,7 +203,11 @@ export const useWalletStore = create<WalletStore>()(
 					};
 				}),
 
-			resetToInitialData: () => set({ ...INITIAL_WALLET_DATA }),
+			resetToInitialData: () =>
+				set((state) => ({
+					...INITIAL_WALLET_DATA,
+					_hasHydrated: state._hasHydrated
+				})),
 
 			renameWallet: (walletId, newName) =>
 				set((state) => {
@@ -283,7 +291,10 @@ export const useWalletStore = create<WalletStore>()(
 			partialize: (state) => ({
 				selected_wallet: state.selected_wallet,
 				wallets: state.wallets
-			})
+			}),
+			onRehydrateStorage: () => (state) => {
+				state?.setHasHydrated(true);
+			}
 		}
 	)
 );

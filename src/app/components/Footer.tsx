@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Phone, CameraIcon, Globe } from 'lucide-react'
 
@@ -14,8 +15,18 @@ export default function Footer({
     onOpenAbout,
     onOpenFeedback,
     onOpenDonation,
-    year = new Date().getFullYear(),
+    year,
 }: FooterProps) {
+    const [currentYear, setCurrentYear] = useState<number | null>(year ?? null)
+
+    useEffect(() => {
+        if (typeof year === 'number') {
+            setCurrentYear(year)
+            return
+        }
+        setCurrentYear(new Date().getFullYear())
+    }, [year])
+
     const navigationLinks: { label: string; href: string }[] = []
 
     const contactInfo = [
@@ -159,7 +170,7 @@ export default function Footer({
                             suppressHydrationWarning
                             className="text-[11px] text-neutral-500 text-center sm:text-left"
                         >
-                            &copy; {year}{' '}
+                            &copy; {currentYear ?? ''}{' '}
                             <span className="font-semibold text-neutral-700">BASIS-64</span>. Hak Cipta Dilindungi.
                         </p>
                         <p className="text-[11px] text-neutral-400">
