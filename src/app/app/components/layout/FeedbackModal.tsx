@@ -13,7 +13,7 @@ declare global {
                     sitekey: string
                     callback?: (token: string) => void
                     'expired-callback'?: () => void
-                    'error-callback'?: () => void
+                    'error-callback'?: (code?: unknown) => void
                     theme?: 'light' | 'dark' | 'auto'
                 }
             ) => string
@@ -53,7 +53,7 @@ export default function FeedbackModal({
     onClose,
     onSubmit,
 }: FeedbackModalProps) {
-    const [rating, setRating] = useState<number>(5)
+    const [rating, setRating] = useState<number>(0)
     const [hoveredStar, setHoveredStar] = useState<number>(0)
     const [name, setName] = useState<string>('')
     const [description, setDescription] = useState<string>('')
@@ -74,7 +74,11 @@ export default function FeedbackModal({
             setHoveredStar(0)
             setTurnstileToken('')
             if (widgetIdRef.current && window.turnstile) {
-                window.turnstile.remove(widgetIdRef.current)
+                try {
+                    window.turnstile.remove(widgetIdRef.current)
+                } catch {
+                    // abaikan error cleanup
+                }
                 widgetIdRef.current = null
             }
         }
@@ -82,35 +86,74 @@ export default function FeedbackModal({
 
     useEffect(() => {
         if (!open || submitted) return
-        if (!TURNSTILE_SITE_KEY) return
-        if (!scriptReady && !window.turnstile) return
-        if (!turnstileContainerRef.current || !window.turnstile) return
 
-        if (widgetIdRef.current) {
-            window.turnstile.remove(widgetIdRef.current)
-            widgetIdRef.current = null
+        if (!TURNSTILE_SITE_KEY) {
+            setErrorMsg('NEXT_PUBLIC_TURNSTILE_SITE_KEY belum terbaca.')
+            return
         }
 
-        widgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
-            sitekey: TURNSTILE_SITE_KEY,
-            theme: 'light',
-            callback: (token) => {
-                setTurnstileToken(token)
-                setErrorMsg('')
-            },
-            'expired-callback': () => {
-                setTurnstileToken('')
-                setErrorMsg('Verifikasi CAPTCHA kedaluwarsa, silakan ulangi.')
-            },
-            'error-callback': () => {
-                setTurnstileToken('')
-                setErrorMsg('Gagal memuat CAPTCHA Cloudflare.')
-            },
-        })
+        let cancelled = false
+        let pollTimer: ReturnType<typeof setInterval> | null = null
+
+        const mountWidget = () => {
+            if (cancelled) return false
+            const el = turnstileContainerRef.current
+            const ts = window.turnstile
+            if (!el || !ts) return false
+
+            try {
+                if (widgetIdRef.current) {
+                    ts.remove(widgetIdRef.current)
+                    widgetIdRef.current = null
+                }
+            } catch {
+                widgetIdRef.current = null
+            }
+
+            widgetIdRef.current = ts.render(el, {
+                sitekey: TURNSTILE_SITE_KEY,
+                theme: 'light',
+                callback: (token) => {
+                    if (cancelled) return
+                    setTurnstileToken(token)
+                    setErrorMsg('')
+                },
+                'expired-callback': () => {
+                    if (cancelled) return
+                    setTurnstileToken('')
+                    setErrorMsg('Verifikasi CAPTCHA kedaluwarsa, silakan ulangi.')
+                },
+                'error-callback': (code) => {
+                    if (cancelled) return
+                    console.error('Turnstile error:', code)
+                    setTurnstileToken('')
+                    setErrorMsg(
+                        `Gagal memuat CAPTCHA Cloudflare${code ? ` (${String(code)})` : ''}.`
+                    )
+                },
+            })
+
+            return true
+        }
+
+        if (!mountWidget()) {
+            pollTimer = setInterval(() => {
+                if (mountWidget() && pollTimer) {
+                    clearInterval(pollTimer)
+                    pollTimer = null
+                }
+            }, 150)
+        }
 
         return () => {
+            cancelled = true
+            if (pollTimer) clearInterval(pollTimer)
             if (widgetIdRef.current && window.turnstile) {
-                window.turnstile.remove(widgetIdRef.current)
+                try {
+                    window.turnstile.remove(widgetIdRef.current)
+                } catch {
+                    // abaikan error cleanup
+                }
                 widgetIdRef.current = null
             }
         }
@@ -136,6 +179,11 @@ export default function FeedbackModal({
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
+
+        if (rating < 1) {
+            setErrorMsg('Rating bintang wajib dipilih.')
+            return
+        }
 
         if (!name.trim()) {
             setErrorMsg('Nama wajib diisi.')
@@ -190,7 +238,7 @@ export default function FeedbackModal({
             await onSubmit?.(submission)
 
             setSubmitted(true)
-            setRating(5)
+            setRating(0)
             setName('')
             setDescription('')
             setTurnstileToken('')
@@ -200,7 +248,11 @@ export default function FeedbackModal({
             setErrorMsg(message)
 
             if (widgetIdRef.current && window.turnstile) {
-                window.turnstile.reset(widgetIdRef.current)
+                try {
+                    window.turnstile.reset(widgetIdRef.current)
+                } catch {
+                    // abaikan error reset
+                }
             }
             setTurnstileToken('')
         } finally {
@@ -282,7 +334,10 @@ export default function FeedbackModal({
                                                 <button
                                                     key={starValue}
                                                     type="button"
-                                                    onClick={() => setRating(starValue)}
+                                                    onClick={() => {
+                                                        setRating(starValue)
+                                                        if (errorMsg) setErrorMsg('')
+                                                    }}
                                                     onMouseEnter={() => setHoveredStar(starValue)}
                                                     onMouseLeave={() => setHoveredStar(0)}
                                                     aria-label={`${starValue} bintang`}
@@ -337,8 +392,14 @@ export default function FeedbackModal({
                                 </div>
 
                                 {/* Cloudflare Turnstile */}
-                                <div className="flex justify-center overflow-x-auto">
-                                    <div ref={turnstileContainerRef} />
+                                <div className="flex flex-col items-center justify-center min-h-[65px] overflow-x-auto">
+                                    {!TURNSTILE_SITE_KEY ? (
+                                        <p className="text-[11px] font-mono text-rose-600">
+                                            NEXT_PUBLIC_TURNSTILE_SITE_KEY kosong
+                                        </p>
+                                    ) : (
+                                        <div ref={turnstileContainerRef} />
+                                    )}
                                 </div>
 
                                 {errorMsg && (
