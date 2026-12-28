@@ -185,11 +185,11 @@ export default function CreateWalletModal({
             aria-label="Buat Wallet Baru"
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-4"
         >
+            <Overlay />
             <div
                 className="absolute inset-0"
                 onClick={isLocked ? undefined : onClose}
             />
-            <Overlay />
 
             <div className="relative z-10 w-full max-w-sm bg-white text-neutral-900 border border-blue-900 shadow-2xl overflow-hidden">
                 {/* Header */}

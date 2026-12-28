@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { BsQrCode, BsXLg, BsClipboard, BsCheckLg, BsDownload } from 'react-icons/bs'
+import Overlay from '../ui/Overlay'
 
 interface DonationModalProps {
     open: boolean
@@ -91,8 +92,8 @@ export default function DonationModal({
             aria-label="Donasi via QRIS"
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/55 backdrop-blur-[2px]"
         >
+            <Overlay />
             <div className="absolute inset-0" onClick={onClose} />
-            <div className="absolute inset-x-0 top-0 h-[10vh] bg-linear-to-b from-blue-900 via-blue-900/50 to-transparent" />
 
             <div className="relative z-10 w-full max-w-sm bg-white text-neutral-900 border border-blue-900 shadow-2xl overflow-hidden">
                 {/* Header */}

@@ -52,8 +52,8 @@ export default function SupportPromptModal({
             onClick={onClose}
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-4"
         >
-            <div className="absolute inset-x-0 top-0 h-[10vh] bg-linear-to-b from-blue-900 via-blue-900/50 to-transparent" />
             <Overlay />
+            <div className="absolute inset-x-0 top-0 h-[10vh] bg-linear-to-b from-blue-900 via-blue-900/50 to-transparent" />
 
             <div
                 onClick={(e) => e.stopPropagation()}
