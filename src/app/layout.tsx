@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   // Ganti dengan domain asli Anda saat deploy agar URL og-image menjadi absolut
-  metadataBase: new URL("https://duitgue.com"),
+  metadataBase: new URL("https://duitgue.basis64.com"),
   title: "Duit.Gue - Manajemen & Analisis Keuangan",
   description:
     "Catat keuangan harian dengan aplikasi Duit.Gue secara gratis dan tanpa iklan.",
