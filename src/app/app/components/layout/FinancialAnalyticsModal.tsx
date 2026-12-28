@@ -16,6 +16,7 @@ import {
 import { Pie, Bar } from 'react-chartjs-2'
 import { useWalletStore } from '@/store/useWalletStore'
 import { formatIDR } from '@/utils/currency'
+import Overlay from '../ui/Overlay'
 
 ChartJS.register(
     ArcElement,
@@ -224,6 +225,7 @@ export default function FinancialAnalyticsModal({
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-4"
         >
             <div className="absolute inset-0" onClick={onClose} />
+            <Overlay />
 
             <div className="relative z-10 w-full max-w-xl max-h-[90vh] flex flex-col bg-white text-neutral-900 border border-blue-900 shadow-2xl overflow-hidden">
                 {/* Header */}

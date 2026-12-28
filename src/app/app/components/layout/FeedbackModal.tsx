@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Script from 'next/script'
 import { BsChatHeartFill, BsXLg, BsStarFill, BsCheckCircleFill } from 'react-icons/bs'
+import Overlay from '../ui/Overlay'
 
 declare global {
     interface Window {
@@ -275,6 +276,7 @@ export default function FeedbackModal({
                 className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-4"
             >
                 <div className="absolute inset-0" onClick={onClose} />
+                <Overlay />
 
                 <div className="relative z-10 w-full max-w-sm bg-white text-neutral-900 border border-blue-900 shadow-2xl overflow-hidden">
                     {/* Header */}
@@ -345,8 +347,8 @@ export default function FeedbackModal({
                                                 >
                                                     <BsStarFill
                                                         className={`w-6 h-6 transition ${isFilled
-                                                                ? 'text-amber-400'
-                                                                : 'text-neutral-300'
+                                                            ? 'text-amber-400'
+                                                            : 'text-neutral-300'
                                                             }`}
                                                     />
                                                 </button>

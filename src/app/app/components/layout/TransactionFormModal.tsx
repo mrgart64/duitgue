@@ -19,6 +19,7 @@ import {
     type PaymentMethod as StorePaymentMethod,
     type WalletRecord,
 } from '@/store/useWalletStore'
+import Overlay from '../ui/Overlay'
 
 type FormPaymentMethod = 'qris' | 'cash' | 'transfer'
 
@@ -349,6 +350,7 @@ export default function TransactionFormModal({
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-4"
         >
             <div className="absolute inset-0" onClick={onClose} />
+            <Overlay />
 
             <div className="relative z-10 w-full max-w-md max-h-[90vh] flex flex-col bg-white text-neutral-900 border border-blue-900 shadow-2xl overflow-hidden">
                 {/* Top Bar Biru Tua */}

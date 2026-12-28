@@ -7,6 +7,7 @@ import {
     useWalletStore,
     type PaymentMethod as StorePaymentMethod,
 } from '@/store/useWalletStore'
+import Overlay from '../ui/Overlay'
 
 type FormPaymentMethod = 'qris' | 'cash' | 'transfer'
 
@@ -188,6 +189,7 @@ export default function CreateWalletModal({
                 className="absolute inset-0"
                 onClick={isLocked ? undefined : onClose}
             />
+            <Overlay />
 
             <div className="relative z-10 w-full max-w-sm bg-white text-neutral-900 border border-blue-900 shadow-2xl overflow-hidden">
                 {/* Header */}
@@ -295,8 +297,8 @@ export default function CreateWalletModal({
 
                     <label
                         className={`flex items-center gap-2 text-xs select-none ${wasFirstWallet
-                                ? 'text-neutral-500 cursor-not-allowed'
-                                : 'text-neutral-700 cursor-pointer'
+                            ? 'text-neutral-500 cursor-not-allowed'
+                            : 'text-neutral-700 cursor-pointer'
                             }`}
                     >
                         <input
