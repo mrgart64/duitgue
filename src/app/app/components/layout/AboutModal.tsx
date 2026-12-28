@@ -97,6 +97,50 @@ export default function AboutModal({
                         Duit.Gue dapat mencatat uang masuk dan keluar, memisahkan beberapa dompet, menganalisis ke mana pengeluaran paling banyak terpakai, semuanya dapat dilakukan dengan cepat tanpa bayar ataupun iklan brayyyy, btw jangan lupa donate yagesya.
                     </p>
 
+                    <div className="md:col-span-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div className="flex items-center gap-4">
+                            <div className="shrink-0 w-14 h-14 bg-neutral-50 border border-neutral-200 flex items-center justify-center">
+                                <img
+                                    src="/images/bs64.webp"
+                                    alt="Logo BASIS-64"
+                                    width={128}
+                                    height={128}
+                                    className="w-11 h-11 object-contain"
+                                />
+                            </div>
+
+                            <div className="flex flex-col">
+                                <span className="text-xl font-extrabold text-neutral-900 tracking-wider leading-none uppercase">
+                                    BASIS-64
+                                </span>
+                                <span className="text-[10px] font-bold text-neutral-400 tracking-[0.15em] uppercase mt-1.5 leading-none">
+                                    BUSINESS & DEVELOPMENT
+                                </span>
+                            </div>
+                        </div>
+
+                        <a
+                            href="https://gart.basis64.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold tracking-wider uppercase text-white bg-neutral-900 hover:bg-neutral-800 transition-colors shrink-0"
+                        >
+                            Kunjungi
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 20 20"
+                                fill="currentColor"
+                                className="w-3.5 h-3.5"
+                            >
+                                <path
+                                    fillRule="evenodd"
+                                    d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
+                                    clipRule="evenodd"
+                                />
+                            </svg>
+                        </a>
+                    </div>
+
                     <button
                         type="button"
                         onClick={onClose}

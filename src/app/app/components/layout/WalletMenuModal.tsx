@@ -18,6 +18,7 @@ import { BsXLg } from 'react-icons/bs'
 import { useWalletStore, type Wallet, type WalletRecord } from '@/store/useWalletStore'
 import { formatIDR } from '@/utils/currency'
 import CardBackground from '../ui/CardBackground'
+import Overlay from '../ui/Overlay'
 
 interface WalletMenuModalProps {
     open: boolean
@@ -532,6 +533,7 @@ export default function WalletMenuModal({
             onClick={onClose}
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-4"
         >
+            <Overlay />
             <div
                 onClick={(e) => e.stopPropagation()}
                 className="w-full max-w-sm bg-white text-neutral-900 border border-blue-900 shadow-2xl overflow-hidden"
